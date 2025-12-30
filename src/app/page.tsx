@@ -65,7 +65,7 @@ export default function AuthPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 text-white font-sans perspective-1000">
 
-    
+
       <div className={`
         fixed top-10 left-1/2 -translate-x-1/2 z-50 
         flex items-center gap-3 px-6 py-4 
@@ -106,18 +106,53 @@ export default function AuthPage() {
             <h1 className="text-3xl font-bold mb-8 text-center text-white">Welcome Back</h1>
             
             <form onSubmit={handleLoginSubmit} noValidate className="flex flex-col gap-6">
+              
               <div className="relative">
-                <input id="login-email" name="email" type="email" placeholder="Email Address" 
-                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-green-500 transition-all" />
-                <label htmlFor="login-email" className="absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none top-1/2 -translate-y-1/2 text-base peer-focus:top-0 peer-focus:text-xs peer-focus:text-green-500 peer-valid:top-0 peer-valid:text-xs">
+                <input 
+                  id="login-email" name="email" type="email" placeholder="Email Address" 
+                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-green-500 transition-all" 
+                />
+                <label 
+                  htmlFor="login-email" 
+                  className="
+                    absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none 
+                    -translate-y-1/2 
+                    
+                    /* DEFAULT: Di Atas (Kecil) */
+                    top-0 text-xs text-green-500
+
+                    /* KALAU KOSONG (Placeholder Show): Turun ke Tengah (Besar) */
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400
+
+                    /* KALAU FOKUS: Tetap di Atas (Kecil) */
+                    peer-focus:top-0 peer-focus:text-xs peer-focus:text-green-500
+                  "
+                >
                   Email Address
                 </label>
               </div>
               
               <div className="relative">
-                <input id="login-pass" name="password" type={showLoginPass ? "text" : "password"} placeholder="Password" 
-                  className="peer w-full h-12 px-4 pr-12 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-green-500 transition-all" />
-                <label htmlFor="login-pass" className="absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none top-1/2 -translate-y-1/2 text-base peer-focus:top-0 peer-focus:text-xs peer-focus:text-green-500 peer-valid:top-0 peer-valid:text-xs">
+                <input 
+                  id="login-pass" name="password" type={showLoginPass ? "text" : "password"} placeholder="Password" 
+                  className="peer w-full h-12 px-4 pr-12 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-green-500 transition-all" 
+                />
+                <label 
+                  htmlFor="login-pass" 
+                  className="
+                    absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none 
+                    -translate-y-1/2 
+                    
+                    /* DEFAULT: Di Atas (Kecil) */
+                    top-0 text-xs text-green-500
+
+                    /* KALAU KOSONG: Turun ke Tengah (Besar) */
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400
+
+                    /* KALAU FOKUS: Tetap di Atas */
+                    peer-focus:top-0 peer-focus:text-xs peer-focus:text-green-500
+                  "
+                >
                   Password
                 </label>
                 <button type="button" onClick={() => setShowLoginPass(!showLoginPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
@@ -144,26 +179,78 @@ export default function AuthPage() {
             <h1 className="text-3xl font-bold mb-8 text-center text-white">Create Account</h1>
             
             <form onSubmit={handleRegisterSubmit} noValidate className="flex flex-col gap-5">
+              
               <div className="relative">
-                <input id="reg-name" name="name" type="text" placeholder="Full Name" 
-                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" />
-                <label htmlFor="reg-name" className="absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none top-1/2 -translate-y-1/2 text-base peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:top-0 peer-valid:text-xs">
+                <input 
+                  id="reg-name" name="name" type="text" placeholder="Full Name" 
+                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" 
+                />
+                <label 
+                  htmlFor="reg-name" 
+                  className="
+                    absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none 
+                    -translate-y-1/2 
+                    
+                    /* DEFAULT: Up */
+                    top-0 text-xs text-blue-500
+
+                    /* EMPTY: Down */
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400
+
+                    /* FOCUS: Up */
+                    peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500
+                  "
+                >
                   Full Name
                 </label>
               </div>
 
               <div className="relative">
-                <input id="reg-email" name="email" type="email" placeholder="Email Address" 
-                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" />
-                <label htmlFor="reg-email" className="absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none top-1/2 -translate-y-1/2 text-base peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:top-0 peer-valid:text-xs">
+                <input 
+                  id="reg-email" name="email" type="email" placeholder="Email Address" 
+                  className="peer w-full h-12 px-4 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" 
+                />
+                <label 
+                  htmlFor="reg-email" 
+                  className="
+                    absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none 
+                    -translate-y-1/2 
+                    
+                    /* DEFAULT: Up */
+                    top-0 text-xs text-blue-500
+
+                    /* EMPTY: Down */
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400
+
+                    /* FOCUS: Up */
+                    peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500
+                  "
+                >
                   Email Address
                 </label>
               </div>
               
               <div className="relative">
-                <input id="reg-pass" name="password" type={showRegPass ? "text" : "password"} placeholder="Password" 
-                  className="peer w-full h-12 px-4 pr-12 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" />
-                <label htmlFor="reg-pass" className="absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none top-1/2 -translate-y-1/2 text-base peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500 peer-valid:top-0 peer-valid:text-xs">
+                <input 
+                  id="reg-pass" name="password" type={showRegPass ? "text" : "password"} placeholder="Password" 
+                  className="peer w-full h-12 px-4 pr-12 rounded-lg bg-transparent border-2 border-gray-600 text-white placeholder-transparent focus:outline-none focus:border-blue-500 transition-all" 
+                />
+                <label 
+                  htmlFor="reg-pass" 
+                  className="
+                    absolute left-3 px-2 text-gray-400 bg-gray-800 transition-all pointer-events-none 
+                    -translate-y-1/2 
+                    
+                    /* DEFAULT: Up */
+                    top-0 text-xs text-blue-500
+
+                    /* EMPTY: Down */
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400
+
+                    /* FOCUS: Up */
+                    peer-focus:top-0 peer-focus:text-xs peer-focus:text-blue-500
+                  "
+                >
                   Create Password
                 </label>
                 <button type="button" onClick={() => setShowRegPass(!showRegPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
