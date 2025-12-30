@@ -62,11 +62,10 @@ export default async function EditPage({ params }: { params: { id: string } }) {
           <div>
             <label className="text-sm text-gray-400 mb-1 block">Password</label>
             <input 
-              name="password" 
-              type="text" 
-              defaultValue={user.password ?? ""}
-              required 
-              className="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:border-yellow-500 focus:outline-none" 
+                name="password" 
+                type="text" 
+                placeholder="Isi hanya jika ingin mengganti password"
+                className="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:border-yellow-500 focus:outline-none" 
             />
           </div>
 

@@ -67,13 +67,13 @@ export default async function SettingsPage() {
 
             <div>
               <label className="block text-gray-400 text-sm mb-2">Password Baru (Opsional)</label>
-              <input 
-                name="password" type="text" 
-                defaultValue={user.password ?? ""} 
-                required
-                className="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:border-green-500 transition-colors"
-              />
-              <p className="text-xs text-gray-500 mt-2">*Ganti jika ingin merubah password.</p>
+                <input 
+                    name="password" 
+                    type="text" 
+                    placeholder="Isi hanya jika ingin mengganti password"
+                    className="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:border-green-500 transition-colors"
+                />
+                <p className="text-xs text-gray-500 mt-2">*Kosongkan jika tidak ingin merubah password.</p>
             </div>
 
             <button type="submit" className="mt-4 bg-green-600 hover:bg-green-500 text-white py-3 rounded-lg font-bold shadow-lg transition-all flex items-center justify-center gap-2">

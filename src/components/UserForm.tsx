@@ -8,7 +8,6 @@ export default function UserForm() {
 
   return (
     <form action={addUser} className="flex flex-col gap-4">
-      
       <div>
         <label className="text-sm text-gray-400 mb-1 block">Nama Lengkap</label>
         <input 
